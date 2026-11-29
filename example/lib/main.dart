@@ -1,10 +1,6 @@
-// Flutter imports:
-// ignore_for_file: depend_on_referenced_packages
-
-import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:flutter_bargraph/flutter_bargraph.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,16 +14,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'BarGraph',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const MyHomePage(title: 'BarGraph'),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({Key? key, this.title = ''}) : super(key: key);
+  const MyHomePage({super.key, this.title = ''});
   final String title;
 
   @override
@@ -45,9 +39,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-      ),
+      appBar: AppBar(title: Text(widget.title)),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -90,7 +82,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   _currentSliderValue = value;
                 });
               },
-            )
+            ),
           ],
         ),
       ),

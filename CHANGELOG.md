@@ -1,3 +1,13 @@
+## [1.3.0] - 2026-11-29
+#### [@rickypid](https://github.com/rickypid)
+
+* Migrated from `package:flutter/material.dart` to the `material_ui` package (`material_ui: ^1.11.1`).
+* Raised minimum SDK to Dart `^3.13.0` and Flutter `>=3.47.0` (was `>=2.19.6 <3.0.0` / `>=1.17.0`).
+* Updated dependencies: `flutter_lints` `^2.0.0` -> `^6.0.0`.
+* Applied new lints (super parameters, trailing commas, removed library name and unreachable switch default).
+* Added "Powered by InsideApp" footer to the README.
+* Fixed the library doc comment and a typo in the package description.
+
 ## [1.2.1] - 2023-04-10
 #### [@rickypid](https://github.com/rickypid)
 
