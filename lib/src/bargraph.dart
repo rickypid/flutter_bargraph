@@ -1,7 +1,7 @@
-library flutter_bargraph;
+library;
 
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 /// [BarGraphOrientation] Enum
 enum BarGraphOrientation {
@@ -30,7 +30,7 @@ enum BarGraphIndicatorStyle {
   onlyRightOrBottom,
 
   /// Hidden all indicator
-  nothing
+  nothing,
 }
 
 /// [BarGraphIndicatorSpacing] Enum
@@ -136,30 +136,33 @@ class BarGraph extends StatefulWidget {
 
   /// Creates an [BarGraph]
   /// Material design's
-  const BarGraph(
-      {Key? key,
-      this.backgroundColor,
-      this.barColor = Colors.blue,
-      this.indicatorsColor = Colors.grey,
-      this.textStyle,
-      this.textAlign = Alignment.center,
-      this.fractionDigits = 2,
-      this.value = 15,
-      this.divisions = 10,
-      this.min = 0,
-      this.max = 100,
-      this.animationDuration = 200,
-      this.orientation = BarGraphOrientation.verticalFromBottom,
-      this.textFlex = 20,
-      this.indicatorStyle = BarGraphIndicatorStyle.both,
-      this.indicatorSpacing = BarGraphIndicatorSpacing.spaceAround})
-      : assert(
-            value >= min, 'The value is less than the specified minimum value'),
-        assert(value <= max,
-            'The value is greater than the specified maximum value'),
-        assert(divisions > 0, 'Divisions must be greater than 0'),
-        assert(textFlex > 0 && textFlex < 100),
-        super(key: key);
+  const BarGraph({
+    super.key,
+    this.backgroundColor,
+    this.barColor = Colors.blue,
+    this.indicatorsColor = Colors.grey,
+    this.textStyle,
+    this.textAlign = Alignment.center,
+    this.fractionDigits = 2,
+    this.value = 15,
+    this.divisions = 10,
+    this.min = 0,
+    this.max = 100,
+    this.animationDuration = 200,
+    this.orientation = BarGraphOrientation.verticalFromBottom,
+    this.textFlex = 20,
+    this.indicatorStyle = BarGraphIndicatorStyle.both,
+    this.indicatorSpacing = BarGraphIndicatorSpacing.spaceAround,
+  }) : assert(
+         value >= min,
+         'The value is less than the specified minimum value',
+       ),
+       assert(
+         value <= max,
+         'The value is greater than the specified maximum value',
+       ),
+       assert(divisions > 0, 'Divisions must be greater than 0'),
+       assert(textFlex > 0 && textFlex < 100);
 
   @override
   State<BarGraph> createState() => _BarGraphState();
@@ -180,8 +183,9 @@ class _BarGraphState extends State<BarGraph> with TickerProviderStateMixin {
     super.initState();
     _valueImg = widget.value;
     _animationController = AnimationController(
-        duration: Duration(milliseconds: widget.animationDuration),
-        vsync: this);
+      duration: Duration(milliseconds: widget.animationDuration),
+      vsync: this,
+    );
     _tween = Tween(begin: widget.min, end: widget.value);
     _animation = _tween.animate(_animationController)
       ..addListener(() {
@@ -213,13 +217,9 @@ class _BarGraphState extends State<BarGraph> with TickerProviderStateMixin {
   Widget _getVerticalHorizontalPrincipalWidget(List<Widget> children) {
     if (widget.orientation == BarGraphOrientation.horizontalFromLeft ||
         widget.orientation == BarGraphOrientation.horizzontalFromRight) {
-      return Column(
-        children: children,
-      );
+      return Column(children: children);
     } else {
-      return Row(
-        children: children,
-      );
+      return Row(children: children);
     }
   }
 
@@ -229,16 +229,16 @@ class _BarGraphState extends State<BarGraph> with TickerProviderStateMixin {
       return Row(
         mainAxisAlignment:
             (widget.indicatorSpacing == BarGraphIndicatorSpacing.spaceAround)
-                ? MainAxisAlignment.spaceAround
-                : MainAxisAlignment.spaceBetween,
+            ? MainAxisAlignment.spaceAround
+            : MainAxisAlignment.spaceBetween,
         children: children,
       );
     } else {
       return Column(
         mainAxisAlignment:
             (widget.indicatorSpacing == BarGraphIndicatorSpacing.spaceAround)
-                ? MainAxisAlignment.spaceAround
-                : MainAxisAlignment.spaceBetween,
+            ? MainAxisAlignment.spaceAround
+            : MainAxisAlignment.spaceBetween,
         children: children,
       );
     }
@@ -265,21 +265,23 @@ class _BarGraphState extends State<BarGraph> with TickerProviderStateMixin {
       if (widget.indicatorSpacing == BarGraphIndicatorSpacing.spaceAround ||
           (index > 0 && index < widget.divisions)) {
         text = Text(
-            (widget.min +
-                    (index * ((widget.max - widget.min) / widget.divisions)))
-                .toStringAsFixed(widget.fractionDigits),
-            style: widget.textStyle);
+          (widget.min +
+                  (index * ((widget.max - widget.min) / widget.divisions)))
+              .toStringAsFixed(widget.fractionDigits),
+          style: widget.textStyle,
+        );
       } else {
         text = const Text('');
       }
 
       return Expanded(
-          flex: (widget.indicatorSpacing ==
-                      BarGraphIndicatorSpacing.spaceAround ||
-                  (index > 0 && index < widget.divisions))
-              ? 2
-              : 1,
-          child: Container(alignment: widget.textAlign, child: text));
+        flex:
+            (widget.indicatorSpacing == BarGraphIndicatorSpacing.spaceAround ||
+                (index > 0 && index < widget.divisions))
+            ? 2
+            : 1,
+        child: Container(alignment: widget.textAlign, child: text),
+      );
     });
     if (widget.orientation == BarGraphOrientation.horizzontalFromRight ||
         widget.orientation == BarGraphOrientation.verticalFromBottom) {
@@ -290,21 +292,24 @@ class _BarGraphState extends State<BarGraph> with TickerProviderStateMixin {
 
   Widget _getIndicators(_SideEnum side) {
     return Expanded(
-        flex: (widget.indicatorStyle == BarGraphIndicatorStyle.both)
-            ? ((100 - widget.textFlex) ~/ 2)
-            : (100 - widget.textFlex),
-        child: _getVerticalHorizontalSubWidget(_getBar()));
+      flex: (widget.indicatorStyle == BarGraphIndicatorStyle.both)
+          ? ((100 - widget.textFlex) ~/ 2)
+          : (100 - widget.textFlex),
+      child: _getVerticalHorizontalSubWidget(_getBar()),
+    );
   }
 
   List<Widget> _getBar() {
     List<Widget> widgets = List.generate(widget.divisions + 1, (index) {
       return Container(
         color: widget.indicatorsColor,
-        width: (widget.orientation == BarGraphOrientation.horizontalFromLeft ||
+        width:
+            (widget.orientation == BarGraphOrientation.horizontalFromLeft ||
                 widget.orientation == BarGraphOrientation.horizzontalFromRight)
             ? 3
             : null,
-        height: (widget.orientation == BarGraphOrientation.verticalFromTop ||
+        height:
+            (widget.orientation == BarGraphOrientation.verticalFromTop ||
                 widget.orientation == BarGraphOrientation.verticalFromBottom)
             ? 3
             : null,
@@ -324,10 +329,12 @@ class _BarGraphState extends State<BarGraph> with TickerProviderStateMixin {
       children.add(_getIndicators(_SideEnum.left));
     }
 
-    children.add(Expanded(
-      flex: widget.textFlex,
-      child: _getVerticalHorizontalTextWidget(_getLabels()),
-    ));
+    children.add(
+      Expanded(
+        flex: widget.textFlex,
+        child: _getVerticalHorizontalTextWidget(_getLabels()),
+      ),
+    );
     if (widget.indicatorStyle == BarGraphIndicatorStyle.both ||
         widget.indicatorStyle == BarGraphIndicatorStyle.onlyRightOrBottom) {
       children.add(_getIndicators(_SideEnum.right));
@@ -354,8 +361,6 @@ class _BarGraphState extends State<BarGraph> with TickerProviderStateMixin {
         return Alignment.topLeft;
       case BarGraphOrientation.verticalFromBottom:
         return Alignment.bottomLeft;
-      default:
-        return Alignment.topLeft;
     }
   }
 
@@ -368,24 +373,22 @@ class _BarGraphState extends State<BarGraph> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     _updateValue();
-    return Stack(children: [
-      Container(
-        color: widget.backgroundColor,
-      ),
-      Container(
-        alignment: _getProgressAlignment(),
-        child: RotatedBox(
-          quarterTurns: _getProgressQuarterTurns(),
-          child: FractionallySizedBox(
-            widthFactor: _actualProgress(),
-            heightFactor: 1,
-            child: Container(
-              color: widget.barColor,
+    return Stack(
+      children: [
+        Container(color: widget.backgroundColor),
+        Container(
+          alignment: _getProgressAlignment(),
+          child: RotatedBox(
+            quarterTurns: _getProgressQuarterTurns(),
+            child: FractionallySizedBox(
+              widthFactor: _actualProgress(),
+              heightFactor: 1,
+              child: Container(color: widget.barColor),
             ),
           ),
         ),
-      ),
-      Container(child: _getLabelAndBar()),
-    ]);
+        Container(child: _getLabelAndBar()),
+      ],
+    );
   }
 }
