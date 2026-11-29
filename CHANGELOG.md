@@ -1,3 +1,8 @@
+## [1.3.1] - 2026-11-29
+#### [@rickypid](https://github.com/rickypid)
+
+* Shortened the package description to the 60-180 characters recommended by pub.dev.
+
 ## [1.3.0] - 2026-11-29
 #### [@rickypid](https://github.com/rickypid)
 

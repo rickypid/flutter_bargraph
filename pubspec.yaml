@@ -1,6 +1,6 @@
 name: flutter_bargraph
-description: Bar Graph Indicator for Flutter. It graphically displays the current value on a bar graph with animation when the value changes. The orientation and direction of the bar are customizable.
-version: 1.3.0
+description: Animated bar graph indicator for Flutter that displays the current value, with customizable orientation and direction.
+version: 1.3.1
 homepage: https://github.com/rickypid/flutter_bargraph
 repository: https://github.com/rickypid/flutter_bargraph
 issue_tracker: https://github.com/rickypid/flutter_bargraph/issues
